@@ -1,4 +1,9 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
+
+class input_format(BaseModel):
+    a : int
+    b : int
 
 app = FastAPI()
 
@@ -8,20 +13,20 @@ def root():
         "message": "server is running"
     }
 
-@app.get('/add')
-def add(a : int, b: int):
-    return { "result" :  a + b}
+@app.post('/add')
+def add(data: input_format):
+    return { "result" :  data.a + data.b}
 
-@app.get("/subtract")
-def minus(a: int, b: int):
-    return { "result": a - b}
+@app.post("/subtract")
+def minus(data : input_format):
+    return { "result": data.a - data.b}
 
-@app.get("/multiply")
-def multiply(a: int, b: int):
-    return { "result" : a * b}
+@app.post("/multiply")
+def multiply(data : input_format):
+    return { "result" : data.a * data.b}
 
-@app.get("/divide")
-def divide(a: int, b: int):
-    if b  == 0:
+@app.post("/divide")
+def divide(data : input_format):
+    if data.b  == 0:
         return { "error": "denomitor cannot be zero"}
-    return { "result": a / b}
+    return { "result": data.a / data.b}
