@@ -15,7 +15,7 @@ def healthy():
     }
 
 @app.post("/healthy")
-def healthy():
+def healthy(a:int,b:int ):
     return {
-        "message":"server is healthy with post"
+        "result":a+b
     }
