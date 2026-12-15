@@ -1,0 +1,21 @@
+async function calculate(operation){
+
+    const num1 = Number(document.getElementById("num1").value);
+    const num2 = Number(document.getElementById("num2").value);
+
+    const response = await fetch("http://127.0.0.1:8000/" + operation, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            a: num1,
+            b: num2
+        })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerHTML =
+        data.result ?? data.error;
+}
