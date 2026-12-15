@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator </title>
+
+    <style>
+
+        *{
+            background-color: rgb(196, 196, 196);
+        }
+        .input-box{
+            color: brown;
+        }
+
+        .buttons{
+            color:white;
+        }
+        
+    </style>
+</head>
+
+<body >
+
+    <center>
+
+   
+    <div class="input-box">
+        <div>
+        <label for="">Enter 1st value </label>
+        <input type="number" name="in1" id="in1">
+        <br><br>
+        <label for="">Enter 2nd value</label>
+        <input type="number" name="in2" id="in2">
+
+            
+        </div>
+      
+    </div class="buttons">
+    <button onclick="addition()">Addition</button>
+    <button onclick="substraction()">Substraction</button>
+    <button onclick="multiplication()">Multiplication</button>
+    <button onclick="division()">Division</button>
+
+    <H1 id="result">Result</H1>
+
+     </center>
+
+    <script src="index.js"></script>
+</body>
+</html>
