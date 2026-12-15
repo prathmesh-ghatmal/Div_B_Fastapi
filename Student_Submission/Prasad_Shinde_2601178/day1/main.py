@@ -2,15 +2,15 @@ from fastapi import FastAPI
 
 app=FastAPI()
 
-@app.get("/greet")
+@app.get("/")
 def test():
     return{
-        "message":"Server is Running"
+        "message":"server is running"
     }
 
 
 @app.post("/greet")
 def demo(a:int,b:int):
-    return {
+    return{
         "result":a+b
     }
