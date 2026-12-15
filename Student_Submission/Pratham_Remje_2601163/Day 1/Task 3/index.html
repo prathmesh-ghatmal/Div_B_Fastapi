@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator UI with API</title>
+</head>
+<body>
+    <h1>Calculator App</h1>
+    <h2>Enter Number 1:<input type="text" id="number1"></h2>
+    <h2>Enter Number 2:<input type="text" id="number2"></h2>
+    <h2>Operations:</h2>
+    <button onclick="add()">Addtion</button>
+    <button id="subtraction" onclick="subtract()">Subtraction</button>
+    <button id="multiplication" onclick="multiply()">Multiplication</button>
+    <button id="division" onclick="division()">Division</button>
+    <script>
+        
+        function add(){
+            const num_1 =  Number(document.getElementById("number1").value);
+            const num_2 =  Number(document.getElementById("number2").value);
+            var answer = num_1 + num_2;
+            console.log("Addition:" + answer);
+        }
+
+        function subtract(){
+            const num_1 =  Number(document.getElementById("number1").value);
+            const num_2 =  Number(document.getElementById("number2").value);
+            var answer = num_1 - num_2;
+            console.log("Subtraction:" + answer);
+        }
+
+        function multiply(){
+            const num_1 =  Number(document.getElementById("number1").value);
+            const num_2 =  Number(document.getElementById("number2").value);
+            var answer = num_1 * num_2;
+            console.log("Mutiplication:" + answer);
+        }
+
+        function division(){
+            const num_1 =  Number(document.getElementById("number1").value);
+            const num_2 =  Number(document.getElementById("number2").value);
+            if (num_2 == 0){
+                console.log("Zero Division Error");
+            };
+            answer = num_1 / num_2
+            console.log("Division:" + answer)
+        }
+    </script>
+</body>
+</html>
