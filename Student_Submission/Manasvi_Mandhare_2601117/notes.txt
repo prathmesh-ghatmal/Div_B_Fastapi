@@ -1,0 +1,2 @@
+Fast API
+virtual environment setup:- PS C:\Users\Manasvi M. Mandhare\Desktop\Theory\Value_Added\Div_B_Fastapi\Student_Submission\Manasvi_Mandhare_2601117> python -m venv venv
