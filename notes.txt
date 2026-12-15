@@ -1,0 +1,29 @@
+15 Dec 2026 || Fast API 
+1.cd comes in the folder 
+2. python -m venv venv (virtual environment is created)
+3. pip install fastapi uvicorn pydantic : 
+    installs the core stack for building and running modern Python web APIs
+4. create folder name Day 1 inside your name and inside that main.py 
+    chinmay_yannawar_2601206
+           |
+            ----> Day 1 
+                   |
+                    ----> main.py
+5. write the code : from fastapi import FastAPI
+
+app=FastAPI()
+
+@app.get("/")
+def test():
+    return {
+        "message":"server is running "
+    }
+ api is created and 
+
+6. uvicorn main:app 
+
+7. copy the local host and paste it to postman 
+
+8. choose collection --> my collection --> GET past te copied local host url 
+
+9. after that select POST and press send button if you have error do ask to gemini or chatpt 
