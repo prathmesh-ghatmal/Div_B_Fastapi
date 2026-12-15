@@ -1,40 +1,26 @@
-
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from fastapi.responses import FileResponse
+from pathlib import Path
 
 app = FastAPI()
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"]
-)
-
-class CalculatorInput(BaseModel):
-    num1: float
-    num2: float
+folder = Path(__file__).parent
 
 @app.get("/")
 def home():
-    return {"message": "Calculator server connected"}
+    return FileResponse(folder / "index.html")
 
-@app.post("/add")
-def add(data: CalculatorInput):
-    return {"result": data.num1 + data.num2}
+@app.get("/script.js")
+def script():
+    return FileResponse(folder / "script.js")
 
-@app.post("/subtract")
-def subtract(data: CalculatorInput):
-    return {"result": data.num1 - data.num2}
-
-@app.post("/multiply")
-def multiply(data: CalculatorInput):
-    return {"result": data.num1 * data.num2}
-
-@app.post("/divide")
-def divide(data: CalculatorInput):
-    if data.num2 == 0:
-        return {"error": "Cannot divide by zero"}
-
-    return {"result": data.num1 / data.num2}
+@app.post("/calculate")
+def calculate(a: float, b: float, op: str):
+    if op == "add":
+        return {"result": a + b}
+    if op == "subtract":
+        return {"result": a - b}
+    if op == "multiply":
+        return {"result": a * b}
+    if op == "divide":
+        return {"result": a / b if b != 0 else "Cannot divide by zero"}
+    return {"result": "Invalid operation"}

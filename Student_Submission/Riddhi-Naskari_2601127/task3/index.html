@@ -1,124 +1,26 @@
-
 <!DOCTYPE html>
 <html>
 <head>
-    <title>FastAPI Calculator</title>
-
-    <style>
-        body {
-            font-family: Arial;
-            background: #f0f4f8;
-            text-align: center;
-            padding-top: 80px;
-        }
-
-        .calculator {
-            background: white;
-            padding: 30px;
-            width: 300px;
-            margin: auto;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px #ccc;
-        }
-
-        input, select, button {
-            width: 90%;
-            padding: 10px;
-            margin: 8px;
-            box-sizing: border-box;
-        }
-
-        button {
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-    </style>
+    <title>Calculator</title>
 </head>
-
-<body>
-
-<div class="calculator">
+<body style="text-align:center; padding:50px; font-family:Arial">
 
     <h2>Simple Calculator</h2>
 
-    <input type="number" id="num1"
-           placeholder="Enter first number">
-
-    <input type="number" id="num2"
-           placeholder="Enter second number">
+    <input type="number" id="num1" placeholder="First number">
+    <input type="number" id="num2" placeholder="Second number">
 
     <select id="operation">
-        <option value="add">Addition (+)</option>
-        <option value="subtract">Subtraction (-)</option>
-        <option value="multiply">Multiplication (*)</option>
-        <option value="divide">Division (/)</option>
+        <option value="add">+</option>
+        <option value="subtract">-</option>
+        <option value="multiply">*</option>
+        <option value="divide">/</option>
     </select>
 
     <button onclick="calculate()">Calculate</button>
 
-    <h3 id="result">Result: </h3>
+    <h3 id="result">Result:</h3>
 
-</div>
-
-<script>
-async function calculate() {
-
-    const num1 = parseFloat(
-        document.getElementById("num1").value
-    );
-
-    const num2 = parseFloat(
-        document.getElementById("num2").value
-    );
-
-    const operation =
-        document.getElementById("operation").value;
-
-    const result = document.getElementById("result");
-
-    if (isNaN(num1) || isNaN(num2)) {
-        result.innerText = "Enter both numbers";
-        return;
-    }
-
-    try {
-        const response = await fetch(
-            "http://127.0.0.1:8000/" + operation,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    num1: num1,
-                    num2: num2
-                })
-            }
-        );
-
-        if (!response.ok) {
-            result.innerText =
-                "API Error: " + response.status;
-            return;
-        }
-
-        const data = await response.json();
-
-        if (data.error) {
-            result.innerText = data.error;
-        } else {
-            result.innerText = "Result: " + data.result;
-        }
-
-    } catch (error) {
-        console.error(error);
-        result.innerText = "Server not connected";
-    }
-}
-</script>
-
+    <script src="script.js"></script>
 </body>
 </html>
