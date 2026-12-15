@@ -14,7 +14,7 @@ def healthCheck():
     }
 
 @app.post("/greet")
-def test():
+def test(a:int,b:int):
     return{
-        "response":"Server is running with Post method"
+        "response":a+b
     }
