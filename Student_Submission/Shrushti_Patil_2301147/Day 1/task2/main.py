@@ -20,7 +20,7 @@ class input_format(BaseModel):
 def add(data: input_format):
     return {
         "result": data.a + data.b
-    }
+    } 
 
 @app.post("/subtract")
 def sub(data: input_format):
