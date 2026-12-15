@@ -1,21 +1,24 @@
 from fastapi import FastAPI
-
+from pydantic import BaseModel
 app = FastAPI()
 
+class input_format(BaseModel):
+    a: int
+    b: int  
 @app.post("/add")
-def addition(a: int, b: int):
-    return {"result": a + b}
+def addition(data: input_format):
+    return {"result": data.a + data.b}
 
 @app.post("/subtract")
-def subtraction(a: int, b: int):
-    return {"result": a - b}
+def subtraction(data: input_format):
+    return {"result": data.a - data.b}
 
 @app.post("/multiply")
-def multiplication(a: int, b: int):
-    return {"result": a * b}
+def multiplication(data: input_format):
+    return {"result": data.a * data.b}
 
 @app.post("/divide")
-def division(a: int, b: int):
-    if b == 0:
+def division(data: input_format):
+    if data.b == 0:
         return {"error": "Cannot divide by zero"}
-    return {"result": a / b}
+    return {"result": data.a / data.b}
