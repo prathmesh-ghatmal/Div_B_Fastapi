@@ -1,28 +1,33 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI()
 
-@app.get("/add")
-def add(a:int , b:int):
+class Input_format(BaseModel):
+    a: int
+    b: int
+
+@app.post("/add")
+def add(data: Input_format):
     return{
-        "Addition is" : a + b
+        "Addition is": data.a + data.b
     }
 
-@app.get("/sub")
-def sub(a:int , b:int):
+@app.post("/sub")
+def sub(data: Input_format):
     return{
-        "Subtraction is" : a - b
+        "Subtraction is": data.a - data.b
     }
 
-@app.get("/mul")
-def mul(a:int , b:int):
+@app.post("/mul")
+def mul(data: Input_format):
     return{
-        "Multiplication is" : a * b
+        "Multiplication is": data.a * data.b
     }
 
-@app.get("/div")
-def div(a:int , b:int):
+@app.post("/div")
+def div(data: Input_format):
     return{
-        "Division is" : a // b
+        "Division is": data.a // data.b
     }
 
