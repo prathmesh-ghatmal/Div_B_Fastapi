@@ -1,0 +1,75 @@
+async function addN(){
+  const num1=Number(document.getElementById("num1").value)
+  const num2=Number(document.getElementById("num2").value)
+  
+    const response = await fetch(`http://127.0.0.1:8000/add`,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body: JSON.stringify({
+        a:num1,
+        b:num2
+      }),
+    });
+
+    const data=await response.json();
+    document.getElementById("Result").innerText="Result="+data.res;
+}
+
+async function subN(){
+  const num1=Number(document.getElementById("num1").value)
+  const num2=Number(document.getElementById("num2").value)
+  
+    const response = await fetch(`http://127.0.0.1:8000/sub`,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body: JSON.stringify({
+        a:num1,
+        b:num2
+      }),
+    });
+
+    const data=await response.json();
+    document.getElementById("Result").innerText="Result="+data.res;
+}
+
+async function mulN(){
+  const num1=Number(document.getElementById("num1").value)
+  const num2=Number(document.getElementById("num2").value)
+  
+    const response = await fetch(`http://127.0.0.1:8000/mul`,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body: JSON.stringify({
+        a:num1,
+        b:num2
+      }),
+    });
+
+    const data=await response.json();
+    document.getElementById("Result").innerText="Result="+data.res;
+}
+
+async function divN(){
+  const num1=Number(document.getElementById("num1").value)
+  const num2=Number(document.getElementById("num2").value)
+  
+    const response = await fetch(`http://127.0.0.1:8000/div`,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body: JSON.stringify({
+        a:num1,
+        b:num2
+      }),
+    });
+
+    const data=await response.json();
+    document.getElementById("Result").innerText="Result="+data.res;
+}
