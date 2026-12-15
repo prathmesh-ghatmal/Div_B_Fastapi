@@ -1,6 +1,6 @@
 async function add() {
-    const num1 = Number(document.getElementById("num1").value);
-    const num2 = Number(document.getElementById("num2").value);
+    const a = Number(document.getElementById("num1").value);
+    const b = Number(document.getElementById("num2").value);
 
     const response = await fetch("http://127.0.0.1:8000/add", {
         method: "POST",
@@ -8,8 +8,8 @@ async function add() {
             "Content-Type": "application/json",
         },
         body: JSON.stringify({
-            num1: num1,
-            num2: num2,
+            a: a,
+            b: b,
         }),
     });
 
@@ -19,8 +19,8 @@ async function add() {
 }
 
 async function sub() {
-    const num1 = Number(document.getElementById("num1").value);
-    const num2 = Number(document.getElementById("num2").value);
+    const a = Number(document.getElementById("num1").value);
+    const b = Number(document.getElementById("num2").value);
 
     const response = await fetch("http://127.0.0.1:8000/sub", {
         method: "POST",
@@ -28,8 +28,8 @@ async function sub() {
             "Content-Type": "application/json",
         },
         body: JSON.stringify({
-            num1: num1,
-            num2: num2,
+            a: a,
+            b: b,
         }),
     });
 
@@ -39,8 +39,8 @@ async function sub() {
 }
 
 async function mul() {
-    const num1 = Number(document.getElementById("num1").value);
-    const num2 = Number(document.getElementById("num2").value);
+    const a = Number(document.getElementById("num1").value);
+    const b = Number(document.getElementById("num2").value);
 
     const response = await fetch("http://127.0.0.1:8000/mul", {
         method: "POST",
@@ -48,8 +48,8 @@ async function mul() {
             "Content-Type": "application/json",
         },
         body: JSON.stringify({
-            num1: num1,
-            num2: num2,
+            a: a,
+            b: b,
         }),
     });
 
@@ -59,8 +59,8 @@ async function mul() {
 }
 
 async function div() {
-    const num1 = Number(document.getElementById("num1").value);
-    const num2 = Number(document.getElementById("num2").value);
+    const a = Number(document.getElementById("num1").value);
+    const b = Number(document.getElementById("num2").value);
 
     const response = await fetch("http://127.0.0.1:8000/div", {
         method: "POST",
@@ -68,8 +68,8 @@ async function div() {
             "Content-Type": "application/json",
         },
         body: JSON.stringify({
-            num1: num1,
-            num2: num2,
+            a: a,
+            b: b,
         }),
     });
 

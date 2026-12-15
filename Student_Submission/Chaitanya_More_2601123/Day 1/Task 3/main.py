@@ -5,11 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI()
 
 class InputFormat(BaseModel):
-    a : int
-    b: int
-
-
-app = FastAPI()
+    a: float
+    b: float
 
 app.add_middleware(
     CORSMiddleware,
@@ -21,20 +18,19 @@ app.add_middleware(
 
 @app.post("/add")
 def add(data: InputFormat):
-    return {"Result": data.a+data.b}
-
+    return {"result": data.a + data.b}
 
 @app.post("/sub")
 def sub(data: InputFormat):
-    return {"Result": data.a - data.b}
+    return {"result": data.a - data.b}
 
 @app.post("/mul")
 def mul(data: InputFormat):
-    return {"Result": data.a*data.b}
+    return {"result": data.a * data.b}
 
 @app.post("/div")
 def div(data: InputFormat):
     if data.b == 0:
-        return {"Message" : "Zero division not allowed!"}
+        return {"error": "Zero division not allowed!"}
 
-    return {"Result": data.a/data.b}
+    return {"result": data.a / data.b}
