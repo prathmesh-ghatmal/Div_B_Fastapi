@@ -1,31 +1,45 @@
 from fastapi import FastAPI
- 
+from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI()
-@app.get("/addition")
-def addition(a:int,b:int):
+app.add_middleware(
+    CORSMiddleware,
+        allow_origins=["*"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+        allow_credentials=True
+    
+)
+class  input_format(BaseModel):
+    a :int
+    b :int
+
+@app.post("/addition")
+def addition(data: input_format):
     return {
-        "result":a+b
+        "result":data.a + data.b
     }
 
-@app.get("/subtraction")
-def subtraction(a:int,b:int):
+@app.post("/subtraction")
+def subtraction(data: input_format):
     return {
-        "result":a-b
+        "result":data.a - data.b
     }
 
-@app.get("/mutiplication")
-def mutiplication(a:int,b:int):
+@app.post("/multiplication")
+def mutiplication(data:input_format):
     return {
-        "result":a*b
+        "result":data.a * data.b
     }
 
-@app.get("/division")
-def mutiplication(a:int,b:int):
-    if b == 0:
+@app.post("/division")
+def mutiplication(data:input_format):
+    if data.b == 0:
         return {
             "response":"Zero Division Error"
         }
     return {
-        "result":a//b
+        "result":data.a / data.b
     }
 

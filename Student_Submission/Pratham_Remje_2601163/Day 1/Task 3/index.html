@@ -4,6 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculator UI with API</title>
+    <style>
+        button{
+            padding:10px;
+            border-radius: 20px;
+            border:0px;
+            box-shadow: 0px 0px 1px grey;
+        }
+        #result{
+            border:2px solid black;
+            padding:20px;
+            margin-top:10px;
+            width: 100px;
+            height:10px;
+        }
+    </style>
 </head>
 <body>
     <h1>Calculator App</h1>
@@ -13,39 +28,8 @@
     <button onclick="add()">Addtion</button>
     <button id="subtraction" onclick="subtract()">Subtraction</button>
     <button id="multiplication" onclick="multiply()">Multiplication</button>
-    <button id="division" onclick="division()">Division</button>
-    <script>
-        
-        function add(){
-            const num_1 =  Number(document.getElementById("number1").value);
-            const num_2 =  Number(document.getElementById("number2").value);
-            var answer = num_1 + num_2;
-            console.log("Addition:" + answer);
-        }
-
-        function subtract(){
-            const num_1 =  Number(document.getElementById("number1").value);
-            const num_2 =  Number(document.getElementById("number2").value);
-            var answer = num_1 - num_2;
-            console.log("Subtraction:" + answer);
-        }
-
-        function multiply(){
-            const num_1 =  Number(document.getElementById("number1").value);
-            const num_2 =  Number(document.getElementById("number2").value);
-            var answer = num_1 * num_2;
-            console.log("Mutiplication:" + answer);
-        }
-
-        function division(){
-            const num_1 =  Number(document.getElementById("number1").value);
-            const num_2 =  Number(document.getElementById("number2").value);
-            if (num_2 == 0){
-                console.log("Zero Division Error");
-            };
-            answer = num_1 / num_2
-            console.log("Division:" + answer)
-        }
-    </script>
+    <button id="division" onclick="division()">Division</button> 
+    <div id="result"></div>   
+    <script src="index.js"></script>
 </body>
 </html>
