@@ -1,0 +1,2 @@
+Create your own subfolder inside student_submission folder follow given naming convention
+firstname_lastname_full roll no eg Prathmesh_Ghatmal_2401055
