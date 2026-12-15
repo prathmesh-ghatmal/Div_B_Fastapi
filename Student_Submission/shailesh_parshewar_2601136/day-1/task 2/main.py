@@ -12,7 +12,7 @@ def root():
 def add(a : int, b: int):
     return { "result" :  a + b}
 
-@app.get("/minus")
+@app.get("/subtract")
 def minus(a: int, b: int):
     return { "result": a - b}
 
