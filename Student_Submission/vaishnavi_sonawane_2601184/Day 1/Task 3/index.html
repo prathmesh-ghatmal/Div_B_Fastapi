@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Two Input Form</title>
+</head>
+<body>
+
+    <h2>Enter Two Values</h2>
+
+    <label>First Input:</label>
+    <input type="text" id="input1" placeholder="Enter first value">
+
+    <br><br>
+
+    <label>Second Input:</label>
+    <input type="text" id="input2" placeholder="Enter second value">
+
+    <br><br>
+    <script>
+        function myFunction() {
+            let value1 = Number(document.getElementById("input1").value);
+            let value2 = Number(document.getElementById("input2").value);
+            return [value1,value2]
+        }
+        async function add() {
+            let vals = myFunction();
+            let res = await callAPI(vals,"add");
+            document.getElementById("result").innerHTML = "Result: " + res;
+        }
+        async function sub(){
+            let vals = myFunction()
+            let res = await callAPI(vals,"sub")
+            document.getElementById("result").innerHTML = "Result: "+ res;
+        }
+        async function mul(){
+            let vals = myFunction()
+            let res = await callAPI(vals,"mul")
+            document.getElementById("result").innerHTML = "Result: "+res;
+        }
+        async function div(){
+            let vals = myFunction()
+            let res = await callAPI(vals,"div")
+            console.log(res)
+            document.getElementById("result").innerHTML = "Result: "+ res;
+        }
+
+        async function callAPI(vals,route) {
+            try {
+                const response = await fetch(`http://127.0.0.1:8000/${route}`,{
+                    method: "POST",
+                    headers: {
+                        "Content-type": "application/json",
+                    },
+                    body:JSON.stringify({
+                        a: vals[0],
+                        b: vals[1]
+                    })
+                },
+                );
+            
+                const data = await response.json();
+                // console.log(data);
+                let result = data.Result;
+                console.log(result)
+                return data.Result
+
+            } catch (error) {
+                console.log("Error:", error);
+            }
+        }   
+    </script>
+
+    <button onclick="add()">+</button>
+    <button onclick="sub()">-</button>
+    <button onclick="mul()">*</button>
+    <button onclick="div()">/</button>
+    <h3 id="result"> </h3>
+</body>
+</html>
