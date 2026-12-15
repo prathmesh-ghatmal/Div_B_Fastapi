@@ -33,6 +33,6 @@ def multi(data: InputFormat):
 @app.post("/div")
 def division(data: InputFormat):
     if data.b == 0:
-        return {"Message" : "Zero division not allowed!"}
+        return {"Result" : "Zero division not allowed!"}
 
     return {"Result": data.a/data.b}
