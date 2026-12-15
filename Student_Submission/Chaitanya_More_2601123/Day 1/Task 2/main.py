@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
 app = FastAPI()
-@app.post("/addition")
+@app.get("/addition")
 def addition(a:int,b:int):
     return{
         "addition":a+b
