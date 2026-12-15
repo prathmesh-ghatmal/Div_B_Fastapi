@@ -1,8 +1,5 @@
-from enum import Enum
-from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Query
-from pydantic import BaseModel
+from fastapi import FastAPI, HTTPException
 
 app = FastAPI(title="Basic FastAPI Demo")
 
@@ -15,3 +12,9 @@ def test():
 @app.get("/health")
 def health():
     return {"Server is Healthy"}
+
+@app.get("/add")
+def add(a: int, b: int):
+    return {"operation": "add", "a": a, "b": b, "result": a + b}
+
+
