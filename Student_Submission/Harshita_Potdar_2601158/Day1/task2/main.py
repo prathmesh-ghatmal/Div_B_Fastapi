@@ -1,39 +1,50 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
+
+class input_format(BaseModel):
+    a: int
+    b: int
 
 @app.get("/greet")
 def test():
     return {
-        "message": "server is running"
+        "message": "Server is Running"
     }
 
-@app.post("/addition")
-def demo(a: int, b: int):
+@app.post("/add")
+def trial(data: input_format):
     return {
-        "result": a + b
+        "result": data.a + data.b
     }
 
-@app.post("/subtraction")
-def demo(a: int, b: int):
+@app.post("/sub")
+def trial(data: input_format):
     return {
-        "result": a - b
+        "result": data.a - data.b
     }
 
-@app.post("/multiplication")
-def demo(a: int, b: int):
+@app.post("/mul")
+def trial(data: input_format):
     return {
-        "result": a * b
+        "result": data.a * data.b
     }
 
-@app.post("/division")
-def demo(a: int, b: int):
-    if a == 0:
+@app.post("/div")
+def trial(data: input_format):
+    if data.b == 0:
         return {
-            "cannot divide by zero"
+            "error": "Cannot divide by zero"
         }
-    else:
-        return {
-            "result": a / b
-        }
+    return {
+        "result": data.a / data.b
+    }
