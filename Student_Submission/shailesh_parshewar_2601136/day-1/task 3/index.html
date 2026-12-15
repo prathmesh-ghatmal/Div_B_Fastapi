@@ -3,6 +3,11 @@
     <title>basic server</title>
     <script src="./index.js"></script>
     <style>
+        .result {
+            margin: 12px;
+            margin-top: 32px;
+            font-size: 24px;
+        }
         .parent-group {
             width: 500px;
 
@@ -48,6 +53,10 @@
         <button id="op-multiply" onclick="multiply()">multiply</button>
         <button id="op-divide" onclick="divide()">divide</button>
       </div>
+      <div class="result">
+          <span>result : </span>
+          <span id="result"></span>
+        </div>
     </div>
   </body>
 </html>
