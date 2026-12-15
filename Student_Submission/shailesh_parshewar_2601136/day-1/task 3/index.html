@@ -1,0 +1,62 @@
+<html>
+  <head>
+    <title>basic server</title>
+    <script src="./index.js"></script>
+    <style>
+        .result {
+            margin: 12px;
+            margin-top: 32px;
+            font-size: 24px;
+        }
+        .parent-group {
+            width: 500px;
+
+        }
+      .button-group {
+        display: flex;
+        margin-top: 32px;
+        gap: 12px;
+        justify-content: space-around;
+      }
+      button {
+        padding: 12px 32px 12px 32px;
+        border-radius: 8px;
+        border: none;
+        box-shadow: 0px 0px 4px gray;
+        background: white;
+      }
+      .input-group {
+        display: flex;
+        margin-top: 32px;
+        gap: 12px;
+        justify-content: space-between;
+      }
+      input {
+        padding: 12px;
+        outline: none;
+        border: 1px solid gray;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>calculator</h1>
+    <div class="parent-group">
+      <div class="input-group">
+        <input type="number" id="input-a" placeholder="a" value="0" />
+        <input type="number" id="input-b" placeholder="b" value="0" />
+      </div>
+
+      <div class="button-group">
+        <button id="op-add" onclick="add()">add</button>
+        <button id="op-subtract" onclick="subtract()">subtract</button>
+        <button id="op-multiply" onclick="multiply()">multiply</button>
+        <button id="op-divide" onclick="divide()">divide</button>
+      </div>
+      <div class="result">
+          <span>result : </span>
+          <span id="result"></span>
+        </div>
+    </div>
+  </body>
+</html>
