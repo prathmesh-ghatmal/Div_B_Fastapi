@@ -1,27 +1,34 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 
-app=FastAPI()
+app = FastAPI()
 
-@app.get("/add")
-def add(a:int,b:int):
+class Input_format(BaseModel):
+    a: int
+    b: int
+
+@app.post("/add")
+def add(data: Input_format):
     return{
-        "result":a+b
+        "Addition is": data.a + data.b
     }
 
-@app.get("/sub")
-def sub(a:int,b:int):
+@app.post("/sub")
+def sub(data: Input_format):
     return{
-        "result":a-b
+        "Subtraction is": data.a - data.b
     }
 
-@app.get("/mul")
-def mul(a:int,b:int):
+@app.post("/mul")
+def mul(data: Input_format):
     return{
-        "result":a*b
+        "Multiplication is": data.a * data.b
     }
 
-@app.get("/div")
-def div(a:int,b:int):
+@app.post("/div")
+def div(data: Input_format):
+    if data.b == 0:
+        raise HTTPException(status_code=400, detail="Division by zero is not allowed")
     return{
-        "result":a//b
+        "Division is": data.a / data.b
     }
